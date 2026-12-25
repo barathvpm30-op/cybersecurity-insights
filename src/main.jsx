@@ -1,0 +1,11 @@
+import React,{useState} from 'react';import {createRoot} from 'react-dom/client';
+import {HashRouter,Routes,Route,useParams} from 'react-router-dom';
+import {topics} from './data';import {Mirai,Phishing,Audit,Quiz} from './labs';import './index.css';import {Shell,Home,Modules} from './home';import {Cia,Law} from './extra';
+function Topic(){const{id}=useParams(),t=topics.find(x=>x.id===id),[zoom,set]=useState(false);if(!t)return <p>Topic not found.</p>;const src=`images/${t.img}-infographic.png`;
+return <><h1>{t.title}</h1><p className="mb-4">{t.intro}</p><div className="overflow-auto card mb-2"><img src={src} alt={t.title+' infographic'} onClick={()=>set(!zoom)} className={zoom?'max-w-none w-[1920px]':'w-full'}/></div>
+<button className="btn mr-2" onClick={()=>set(!zoom)}>{zoom?'Zoom out':'Zoom in'}</button><a className="btn" href={src} download>Download</a>
+<div className="grid md:grid-cols-2 gap-4 mt-4">{[['Key points',t.points],['Security and response',t.defence]].map(([h,l])=><div className="card" key={h}><h2>{h}</h2><ul className="list-disc pl-5">{l.map(x=><li key={x}>{x}</li>)}</ul></div>)}</div>
+{t.refs&&<div className="card mt-4 break-all"><h2>References</h2>{t.refs.map(r=><a key={r} href={r} target="_blank" rel="noreferrer" className="block underline">{r}</a>)}</div>}</>}
+const About=()=><><h1>About</h1><div className="card">{['Student name','Register number','Department','College name','Faculty name','Academic year'].map(x=><p key={x}>{x}: [add here]</p>)}<p>Subject: Fundamentals of Cyber Security</p><p className="mt-3">All demonstrations are local, simulated and educational.</p></div></>;
+function App(){return <HashRouter><Shell><Routes><Route path="/" element={<Home/>}/><Route path="/modules" element={<Modules/>}/><Route path="/topic/:id" element={<Topic/>}/><Route path="/mirai" element={<Mirai/>}/><Route path="/cia" element={<Cia/>}/><Route path="/phishing" element={<Phishing/>}/><Route path="/audit" element={<Audit/>}/><Route path="/law" element={<Law/>}/><Route path="/quiz" element={<Quiz/>}/><Route path="/about" element={<About/>}/><Route path="*" element={<Home/>}/></Routes></Shell></HashRouter>}
+createRoot(document.getElementById('root')).render(<App/>);
